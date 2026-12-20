@@ -1,0 +1,39 @@
+{
+  "module": "renderer",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "textureupload-get-width",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Textures.TextureUpload",
+      "targetMethod": "get_Width",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Platform.WasmTextureUploadShim",
+      "replacementMethod": "GetWidth"
+    },
+    {
+      "id": "textureupload-get-height",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Textures.TextureUpload",
+      "targetMethod": "get_Height",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Platform.WasmTextureUploadShim",
+      "replacementMethod": "GetHeight"
+    },
+    {
+      "id": "textureupload-get-data",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Textures.TextureUpload",
+      "targetMethod": "get_Data",
+      "targetParameters": [],
+      "targetReturnType": "System.ReadOnlySpan`1<SixLabors.ImageSharp.PixelFormats.Rgba32>",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Platform.WasmTextureUploadShim",
+      "replacementMethod": "GetData"
+    }
+  ]
+}

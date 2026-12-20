@@ -1,0 +1,88 @@
+{
+  "module": "network",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "game-endpoint-get-api-url",
+      "enabled": true,
+      "targetType": "osu.Game.Online.EndpointConfiguration",
+      "targetMethod": "get_APIUrl",
+      "targetParameters": [],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Config.NetworkConfig",
+      "replacementMethod": "GetApiUrl"
+    },
+    {
+      "id": "game-endpoint-get-website-url",
+      "enabled": true,
+      "targetType": "osu.Game.Online.EndpointConfiguration",
+      "targetMethod": "get_WebsiteUrl",
+      "targetParameters": [],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Config.NetworkConfig",
+      "replacementMethod": "GetWebsiteUrl"
+    },
+    {
+      "id": "game-endpoint-get-spectator-url",
+      "enabled": true,
+      "targetType": "osu.Game.Online.EndpointConfiguration",
+      "targetMethod": "get_SpectatorUrl",
+      "targetParameters": [],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Config.NetworkConfig",
+      "replacementMethod": "GetSpectatorUrl"
+    },
+    {
+      "id": "game-endpoint-get-multiplayer-url",
+      "enabled": true,
+      "targetType": "osu.Game.Online.EndpointConfiguration",
+      "targetMethod": "get_MultiplayerUrl",
+      "targetParameters": [],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Config.NetworkConfig",
+      "replacementMethod": "GetMultiplayerUrl"
+    },
+    {
+      "id": "game-endpoint-get-metadata-url",
+      "enabled": true,
+      "targetType": "osu.Game.Online.EndpointConfiguration",
+      "targetMethod": "get_MetadataUrl",
+      "targetParameters": [],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Config.NetworkConfig",
+      "replacementMethod": "GetMetadataUrl"
+    },
+    {
+      "id": "game-endpoint-get-bss-url",
+      "enabled": true,
+      "targetType": "osu.Game.Online.EndpointConfiguration",
+      "targetMethod": "get_BeatmapSubmissionServiceUrl",
+      "targetParameters": [],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Config.NetworkConfig",
+      "replacementMethod": "GetBeatmapSubmissionServiceUrl"
+    },
+    {
+      "id": "game-trusted-domain-online-store-ends-with",
+      "enabled": true,
+      "callerTypePrefix": "osu.Game.Online.TrustedDomainOnlineStore",
+      "callerMethod": "GetLookupUrl",
+      "targetType": "System.String",
+      "targetMethod": "EndsWith",
+      "targetParameters": [
+        "System.String",
+        "System.StringComparison"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Config.NetworkConfig",
+      "replacementMethod": "IsTrustedOnlineHost"
+    }
+  ]
+}

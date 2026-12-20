@@ -1,0 +1,58 @@
+{
+  "module": "crypto",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "md5-hashdata-stream",
+      "enabled": true,
+      "targetType": "System.Security.Cryptography.MD5",
+      "targetMethod": "HashData",
+      "targetParameters": [
+        "System.IO.Stream"
+      ],
+      "targetReturnType": "System.Byte[]",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Polyfill.Crypto.ManagedMd5",
+      "replacementMethod": "HashData"
+    },
+    {
+      "id": "md5-hashdata-bytes",
+      "enabled": true,
+      "targetType": "System.Security.Cryptography.MD5",
+      "targetMethod": "HashData",
+      "targetParameters": [
+        "System.Byte[]"
+      ],
+      "targetReturnType": "System.Byte[]",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Polyfill.Crypto.ManagedMd5",
+      "replacementMethod": "HashData"
+    },
+    {
+      "id": "sha256-hashdata-stream",
+      "enabled": true,
+      "targetType": "System.Security.Cryptography.SHA256",
+      "targetMethod": "HashData",
+      "targetParameters": [
+        "System.IO.Stream"
+      ],
+      "targetReturnType": "System.Byte[]",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Polyfill.Crypto.ManagedSha256",
+      "replacementMethod": "HashData"
+    },
+    {
+      "id": "sha256-hashdata-bytes",
+      "enabled": true,
+      "targetType": "System.Security.Cryptography.SHA256",
+      "targetMethod": "HashData",
+      "targetParameters": [
+        "System.Byte[]"
+      ],
+      "targetReturnType": "System.Byte[]",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Polyfill.Crypto.ManagedSha256",
+      "replacementMethod": "HashData"
+    }
+  ]
+}

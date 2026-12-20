@@ -1,0 +1,32 @@
+{
+  "module": "online",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "game-skip-online-db-fetch",
+      "enabled": true,
+      "callerTypePrefix": "osu.Game.Beatmaps.LocalCachedBeatmapMetadataSource",
+      "callerMethod": ".ctor",
+      "targetType": "osu.Game.Beatmaps.LocalCachedBeatmapMetadataSource",
+      "targetMethod": "FetchCache",
+      "targetParameters": [],
+      "targetReturnType": "System.Threading.Tasks.Task",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "SkipTaskOnBrowser"
+    },
+    {
+      "id": "game-webexception-ctor-message",
+      "enabled": true,
+      "targetType": "System.Net.WebException",
+      "targetMethod": ".ctor",
+      "targetParameters": [
+        "System.String"
+      ],
+      "targetReturnType": "System.Net.WebException",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "CreateWebExceptionSafe"
+    }
+  ]
+}

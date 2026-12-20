@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Torus', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --animate-osu-spin: osu-spinner-spin 3150ms linear infinite;
+  --animate-osu-beat: osu-spinner-beat 3.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  --animate-osu-beat-counter: osu-spinner-beat-counter 3.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  --animate-osu-triangle-rise: osu-triangle-rise 2.6s linear infinite;
+}
+
+@keyframes osu-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes osu-spinner-beat {
+  0%, 15% {
+    transform: rotate(0deg);
+  }
+  25%, 40% {
+    transform: rotate(90deg);
+  }
+  50%, 65% {
+    transform: rotate(180deg);
+  }
+  75%, 90% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes osu-spinner-beat-counter {
+  0%, 15% {
+    transform: rotate(0deg);
+  }
+  25%, 40% {
+    transform: rotate(-90deg);
+  }
+  50%, 65% {
+    transform: rotate(-180deg);
+  }
+  75%, 90% {
+    transform: rotate(-270deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes osu-triangle-rise {
+  0% {
+    top: 66px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: -18px;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "module": "ui",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "game-mainmenu-project-disclaimer",
+      "enabled": true,
+      "callerTypePrefix": "osu.Game.Screens.Menu.MainMenu",
+      "targetType": "osu.Game.Screens.Menu.MainMenu",
+      "targetMethod": "displayLoginIfApplicable",
+      "targetParameters": [],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Screens.MainMenuDisclaimerShim",
+      "replacementMethod": "DisplayProjectDisclaimerThenLogin"
+    },
+    {
+      "id": "game-settings-online-proxy-section",
+      "enabled": true,
+      "callerTypePrefix": "osu.Game.Overlays.SettingsOverlay",
+      "callerMethod": "load",
+      "targetType": "osu.Game.Overlays.SettingsPanel",
+      "targetMethod": "AddSection",
+      "targetParameters": [
+        "osu.Game.Overlays.Settings.SettingsSection"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Online.SettingsOverlayProxyShim",
+      "replacementMethod": "AddSectionWithProxyPanel"
+    }
+  ]
+}

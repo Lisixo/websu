@@ -1,0 +1,162 @@
+{
+  "module": "video",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "video-sprite-rgba-shader",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.Graphics.Video.VideoSprite",
+      "callerMethod": "load",
+      "targetType": "osu.Framework.Graphics.Shaders.ShaderManager",
+      "targetMethod": "Load",
+      "targetParameters": [
+        "System.String",
+        "System.String"
+      ],
+      "targetReturnType": "osu.Framework.Graphics.Shaders.IShader",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "LoadVideoSpriteShader"
+    },
+    {
+      "id": "video-load-set-duration",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.Graphics.Video.Video",
+      "callerMethod": "load",
+      "targetType": "osu.Framework.Graphics.Animations.AnimationClockComposite",
+      "targetMethod": "set_Duration",
+      "targetParameters": [
+        "System.Double"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "SetDurationAndAttach"
+    },
+    {
+      "id": "video-decoder-start-decoding",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "StartDecoding",
+      "targetParameters": [],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "StartDecoding"
+    },
+    {
+      "id": "video-decoder-get-duration",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "get_Duration",
+      "targetParameters": [],
+      "targetReturnType": "System.Double",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "GetDuration"
+    },
+    {
+      "id": "video-decoder-get-state",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "get_State",
+      "targetParameters": [],
+      "targetReturnType": "osu.Framework.Graphics.Video.VideoDecoder/DecoderState",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "GetState"
+    },
+    {
+      "id": "video-decoder-get-is-running",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "get_IsRunning",
+      "targetParameters": [],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "GetIsRunning"
+    },
+    {
+      "id": "video-decoder-get-is-faulted",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "get_IsFaulted",
+      "targetParameters": [],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "GetIsFaulted"
+    },
+    {
+      "id": "video-decoder-get-last-decoded-frame-time",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "get_LastDecodedFrameTime",
+      "targetParameters": [],
+      "targetReturnType": "System.Single",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "GetLastDecodedFrameTime"
+    },
+    {
+      "id": "video-decoder-get-can-seek",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "get_CanSeek",
+      "targetParameters": [],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "GetCanSeek"
+    },
+    {
+      "id": "video-decoder-seek",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "Seek",
+      "targetParameters": [
+        "System.Double"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "Seek"
+    },
+    {
+      "id": "video-decoder-get-decoded-frames",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "GetDecodedFrames",
+      "targetParameters": [],
+      "targetReturnType": "System.Collections.Generic.IEnumerable`1<osu.Framework.Graphics.Video.DecodedFrame>",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "GetDecodedFrames"
+    },
+    {
+      "id": "video-decoder-return-frames",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "ReturnFrames",
+      "targetParameters": [
+        "System.Collections.Generic.IEnumerable`1<osu.Framework.Graphics.Video.DecodedFrame>"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "ReturnFrames"
+    },
+    {
+      "id": "video-decoder-get-conversion-matrix",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Video.VideoDecoder",
+      "targetMethod": "GetConversionMatrix",
+      "targetParameters": [],
+      "targetReturnType": "osuTK.Matrix3",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Graphics.Video.WasmHtmlVideoShim",
+      "replacementMethod": "GetConversionMatrix"
+    }
+  ]
+}

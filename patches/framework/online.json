@@ -1,0 +1,100 @@
+{
+  "module": "online",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "webrequest-sockets-automatic-decompression",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.IO.Network.WebRequest",
+      "targetType": "System.Net.Http.SocketsHttpHandler",
+      "targetMethod": "set_AutomaticDecompression",
+      "targetParameters": [
+        "System.Net.DecompressionMethods"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "SetAutomaticDecompressionSafe"
+    },
+    {
+      "id": "webrequest-sockets-default-proxy-credentials",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.IO.Network.WebRequest",
+      "targetType": "System.Net.Http.SocketsHttpHandler",
+      "targetMethod": "set_DefaultProxyCredentials",
+      "targetParameters": [
+        "System.Net.ICredentials"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "SetDefaultProxyCredentialsSafe"
+    },
+    {
+      "id": "webrequest-sockets-connect-callback",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.IO.Network.WebRequest",
+      "targetType": "System.Net.Http.SocketsHttpHandler",
+      "targetMethod": "set_ConnectCallback",
+      "targetParameters": [
+        "System.Func`3<System.Net.Http.SocketsHttpConnectionContext,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask`1<System.IO.Stream>>"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "SetConnectCallbackSafe"
+    },
+    {
+      "id": "webrequest-httpclient-ctor",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.IO.Network.WebRequest",
+      "targetType": "System.Net.Http.HttpClient",
+      "targetMethod": ".ctor",
+      "targetParameters": [
+        "System.Net.Http.HttpMessageHandler"
+      ],
+      "targetReturnType": "System.Net.Http.HttpClient",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "CreateHttpClientSafe"
+    },
+    {
+      "id": "socket-os-supports-ipv6",
+      "enabled": true,
+      "targetType": "System.Net.Sockets.Socket",
+      "targetMethod": "get_OSSupportsIPv6",
+      "targetParameters": [],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "IsOSSupportsIPv6Safe"
+    },
+    {
+      "id": "webexception-ctor-message",
+      "enabled": true,
+      "targetType": "System.Net.WebException",
+      "targetMethod": ".ctor",
+      "targetParameters": [
+        "System.String"
+      ],
+      "targetReturnType": "System.Net.WebException",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "CreateWebExceptionSafe"
+    },
+    {
+      "id": "webexception-ctor-message-status",
+      "enabled": true,
+      "targetType": "System.Net.WebException",
+      "targetMethod": ".ctor",
+      "targetParameters": [
+        "System.String",
+        "System.Net.WebExceptionStatus"
+      ],
+      "targetReturnType": "System.Net.WebException",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "CreateWebExceptionSafe"
+    }
+  ]
+}

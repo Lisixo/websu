@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "internalsVisibleTo": [],
+  "assemblyReferenceVersions": {
+    "osu.Framework": "1.0.0.0"
+  },
+  "disabledModules": [],
+  "disabledPatches": []
+}

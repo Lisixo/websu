@@ -1,0 +1,84 @@
+{
+  "module": "renderer",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "game-renderer-dropdown-items",
+      "enabled": true,
+      "callerTypePrefix": "osu.Game.Overlays.Settings.Sections.Graphics.RendererSettings",
+      "callerMethod": "load",
+      "targetType": "osu.Framework.Graphics.UserInterface.Dropdown`1<osu.Framework.Configuration.RendererType>",
+      "targetMethod": "set_Items",
+      "targetParameters": [
+        "System.Collections.Generic.IEnumerable`1<osu.Framework.Configuration.RendererType>"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Platform.WasmRendererSettingsShim",
+      "replacementMethod": "SetRendererDropdownItems"
+    },
+    {
+      "id": "game-renderer-dropdown-item-text",
+      "enabled": true,
+      "callerTypePrefix": "osu.Game.Overlays.Settings.Sections.Graphics.RendererSettings/RendererDropdown",
+      "callerMethod": "GenerateItemText",
+      "targetType": "osu.Framework.Graphics.UserInterface.Dropdown`1<osu.Framework.Configuration.RendererType>",
+      "targetMethod": "GenerateItemText",
+      "targetParameters": [
+        "osu.Framework.Configuration.RendererType"
+      ],
+      "targetReturnType": "osu.Framework.Localisation.LocalisableString",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Platform.WasmRendererSettingsShim",
+      "replacementMethod": "GetRendererItemText"
+    },
+    {
+      "id": "game-renderer-dropdown-resolved-description",
+      "enabled": true,
+      "callerTypePrefix": "osu.Game.Overlays.Settings.Sections.Graphics.RendererSettings/RendererDropdown",
+      "callerMethod": "GenerateItemText",
+      "targetType": "osu.Framework.Extensions.ExtensionMethods",
+      "targetMethod": "GetDescription",
+      "targetParameters": [
+        "System.Object"
+      ],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Platform.WasmRendererSettingsShim",
+      "replacementMethod": "GetRendererDescription"
+    },
+    {
+      "id": "game-textureupload-get-width",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Textures.TextureUpload",
+      "targetMethod": "get_Width",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Platform.WasmTextureUploadShim",
+      "replacementMethod": "GetWidth"
+    },
+    {
+      "id": "game-textureupload-get-height",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Textures.TextureUpload",
+      "targetMethod": "get_Height",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Platform.WasmTextureUploadShim",
+      "replacementMethod": "GetHeight"
+    },
+    {
+      "id": "game-textureupload-get-data",
+      "enabled": true,
+      "targetType": "osu.Framework.Graphics.Textures.TextureUpload",
+      "targetMethod": "get_Data",
+      "targetParameters": [],
+      "targetReturnType": "System.ReadOnlySpan`1<SixLabors.ImageSharp.PixelFormats.Rgba32>",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Platform.WasmTextureUploadShim",
+      "replacementMethod": "GetData"
+    }
+  ]
+}

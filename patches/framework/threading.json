@@ -1,0 +1,130 @@
+{
+  "module": "threading",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "thread-start-safe",
+      "enabled": true,
+      "targetType": "System.Threading.Thread",
+      "targetMethod": "Start",
+      "targetParameters": [],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "StartThreadSafe"
+    },
+    {
+      "id": "thread-sleep-ms-safe",
+      "enabled": true,
+      "targetType": "System.Threading.Thread",
+      "targetMethod": "Sleep",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "SleepSafe"
+    },
+    {
+      "id": "thread-sleep-timespan-safe",
+      "enabled": true,
+      "targetType": "System.Threading.Thread",
+      "targetMethod": "Sleep",
+      "targetParameters": [
+        "System.TimeSpan"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "SleepSafe"
+    },
+    {
+      "id": "threaded-task-scheduler-blocking-add",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.Threading.ThreadedTaskScheduler",
+      "targetType": "System.Collections.Concurrent.BlockingCollection`1<System.Threading.Tasks.Task>",
+      "targetMethod": "Add",
+      "targetParameters": [
+        "System.Threading.Tasks.Task"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "AddBlockingTaskSafe"
+    },
+    {
+      "id": "glyphstore-startnew-inline",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.IO.Stores.GlyphStore",
+      "targetType": "System.Threading.Tasks.TaskFactory",
+      "targetMethod": "StartNew",
+      "targetParameters": [
+        "System.Action",
+        "System.Threading.Tasks.TaskCreationOptions"
+      ],
+      "targetReturnType": "System.Threading.Tasks.Task",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "StartNewInlineOnBrowser"
+    },
+    {
+      "id": "fontstore-task-run-inline",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.IO.Stores.FontStore",
+      "callerMethod": "queueLoad",
+      "targetType": "System.Threading.Tasks.Task",
+      "targetMethod": "Run",
+      "targetParameters": [
+        "System.Func`1<System.Threading.Tasks.Task>"
+      ],
+      "targetReturnType": "System.Threading.Tasks.Task",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "RunInlineOnBrowser"
+    },
+    {
+      "id": "async-buffer-stream-startnew-inline",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.IO.AsyncBufferStream",
+      "targetType": "System.Threading.Tasks.TaskFactory",
+      "targetMethod": "StartNew",
+      "targetParameters": [
+        "System.Action",
+        "System.Threading.CancellationToken",
+        "System.Threading.Tasks.TaskCreationOptions",
+        "System.Threading.Tasks.TaskScheduler"
+      ],
+      "targetReturnType": "System.Threading.Tasks.Task",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "StartNewAsyncBufferInline"
+    },
+    {
+      "id": "triplebuffer-getforread-safepoint",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.Allocation.TripleBuffer",
+      "callerMethod": "GetForRead",
+      "targetType": "System.Diagnostics.Stopwatch",
+      "targetMethod": "get_ElapsedMilliseconds",
+      "targetParameters": [],
+      "targetReturnType": "System.Int64",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "GetElapsedMillisecondsWithSafepoint"
+    },
+    {
+      "id": "gamethread-prepare-for-work-hybrid-draw",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.Threading.GameThread",
+      "callerMethod": "Start",
+      "targetType": "osu.Framework.Threading.GameThread",
+      "targetMethod": "PrepareForWork",
+      "targetParameters": [],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "PrepareGameThreadForWork"
+    }
+  ]
+}

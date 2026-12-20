@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <OsuWasmRepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</OsuWasmRepoRoot>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(OsuWasmRepoRoot)\build</ArtifactsPath>
+
+    <OsuWasmBuildDir>$(OsuWasmRepoRoot)\build</OsuWasmBuildDir>
+    <OsuWasmArtifactsDir>$(OsuWasmBuildDir)\artifacts</OsuWasmArtifactsDir>
+    <OsuWasmFrontendDir>$(OsuWasmBuildDir)\frontend</OsuWasmFrontendDir>
+    <OsuWasmOutputDir>$(OsuWasmBuildDir)\output</OsuWasmOutputDir>
+    <OsuWasmPatchesDir>$(OsuWasmRepoRoot)\patches</OsuWasmPatchesDir>
+
+    <EnableDangerousFeatures Condition="'$(EnableDangerousFeatures)' == '' And ('$(ENABLE_DANGEROUS_FEATURES)' == 'true' Or '$(ENABLE_DANGEROUS_FEATURES)' == '1')">true</EnableDangerousFeatures>
+    <EnableDangerousFeatures Condition="'$(EnableDangerousFeatures)' == ''">false</EnableDangerousFeatures>
+    <DefineConstants Condition="'$(EnableDangerousFeatures)' == 'true'">$(DefineConstants);ENABLE_DANGEROUS_FEATURES</DefineConstants>
+  </PropertyGroup>
+</Project>

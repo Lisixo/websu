@@ -1,0 +1,194 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <WasmMainJSPath>$(OsuWasmFrontendDir)\main.js</WasmMainJSPath>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(OsuWasmOutputDir)\</PublishDir>
+    <WasmEnableSIMD>true</WasmEnableSIMD>
+    <WasmEnableThreads Condition="'$(WasmEnableThreads)' == ''">true</WasmEnableThreads>
+    <PublishTrimmed Condition="'$(PublishTrimmed)' == ''">false</PublishTrimmed>
+    <OsuWasmPatchFramework>true</OsuWasmPatchFramework>
+    <OsuWasmPatchGame>true</OsuWasmPatchGame>
+    <WasmIncludeFullIcuData>true</WasmIncludeFullIcuData>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <!--
+    Mono AOT (IL -> wasm) for browser-wasm. Only applied by `dotnet publish`; `dotnet build` keeps the interpreter (+ Jiterpreter).
+    On by default for Release; override with -p:RunAOTCompilation=false (or =true for other configurations).
+    AOT compiles the IL-patched assemblies from build/artifacts/patched, so patcher output is validated at publish time.
+  -->
+  <PropertyGroup>
+    <RunAOTCompilation Condition="'$(RunAOTCompilation)' == '' And '$(Configuration)' == 'Release'">true</RunAOTCompilation>
+  </PropertyGroup>
+
+  <!--
+    Mono wasm AOT requires IL trimming. Use partial mode: only assemblies marked IsTrimmable (mostly BCL) are trimmed;
+    osu assemblies (heavy reflection: DI attributes, ruleset loading, serialization) are additionally rooted to keep them intact.
+  -->
+  <PropertyGroup Condition="'$(RunAOTCompilation)' == 'true'">
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(RunAOTCompilation)' == 'true'">
+    <TrimmerRootAssembly Include="osu.Framework" />
+    <TrimmerRootAssembly Include="osu.Game" />
+    <TrimmerRootAssembly Include="osu.Game.Rulesets.Osu" />
+    <TrimmerRootAssembly Include="osu.Game.Rulesets.Taiko" />
+    <TrimmerRootAssembly Include="osu.Game.Rulesets.Catch" />
+    <TrimmerRootAssembly Include="osu.Game.Rulesets.Mania" />
+    <TrimmerRootAssembly Include="OsuWasm.Core" />
+    <TrimmerRootAssembly Include="Realm" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RunAOTCompilation)' == 'true'">
+    <_AOT_InternalForceInterpretAssemblies Include="Vortice.Direct3D11.dll" />
+    <_AOT_InternalForceInterpretAssemblies Include="alsa-sharp.dll" />
+    <_AOT_InternalForceInterpretAssemblies Include="SDL3-CS.dll" />
+    <!-- Workaround for Mono AOT gsharedvt constrained-call boxing IsByRefLike return value (Span<byte>) in MemoryStream<TSource>/IBufferWriterStream<TWriter> -->
+    <_AOT_InternalForceInterpretAssemblies Include="Microsoft.Toolkit.HighPerformance.dll" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(WasmEnableThreads)' == 'true'">
+    <!-- Temporary workaround for dotnet/runtime#129900 (SystemNative_TryGetUInt32OSThreadId returns 1 on Emscripten) -->
+    <!-- Temporary workaround for dotnet/runtime#138322 (interp_set_resume_state assertion at interp.c:8299 on new threads under AOT) -->
+    <!-- Workaround for loader-lock deadlock inside mono_print_thread_dump during STW crash reporting -->
+    <WasmBuildNative>true</WasmBuildNative>
+    <EmccExtraLDFlags>$(EmccExtraLDFlags) -Wl,--wrap=SystemNative_TryGetUInt32OSThreadId -Wl,--wrap=mini_install_interp_callbacks -Wl,--wrap=mono_print_thread_dump</EmccExtraLDFlags>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(WasmEnableThreads)' == 'true'">
+    <NativeFileReference Include="Native\threadid_workaround.c" />
+    <NativeFileReference Include="Native\interp_resume_workaround.c" />
+    <NativeFileReference Include="Native\thread_dump_workaround.c" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OsuWasm.Core\OsuWasm.Core.csproj" />
+    <ProjectReference Include="..\OsuWasm.Realm\OsuWasm.Realm.csproj" />
+    <Reference Include="osu.Framework">
+      <HintPath>$(OsuWasmArtifactsDir)\patched\osu.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="osu.Game">
+      <HintPath>$(OsuWasmArtifactsDir)\patched\osu.Game.dll</HintPath>
+    </Reference>
+    <Reference Include="osu.Game.Rulesets.Osu">
+      <HintPath>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Osu.dll</HintPath>
+    </Reference>
+    <Reference Include="osu.Game.Rulesets.Taiko">
+      <HintPath>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Taiko.dll</HintPath>
+    </Reference>
+    <Reference Include="osu.Game.Rulesets.Catch">
+      <HintPath>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Catch.dll</HintPath>
+    </Reference>
+    <Reference Include="osu.Game.Rulesets.Mania">
+      <HintPath>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Mania.dll</HintPath>
+    </Reference>
+    <Reference Include="osu.Game.Resources" Condition="'$(OsuWasmTrimGameResources)' == 'true'">
+      <HintPath>$(OsuWasmArtifactsDir)\patched\osu.Game.Resources.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="13.0.1">
+      <NoWarn>NU1903</NoWarn>
+    </PackageReference>
+    <PackageReference Include="DiffPlex" Version="1.9.0" />
+    <PackageReference Include="FFmpeg.AutoGen" Version="4.3.0.1" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.13.0" />
+    <PackageReference Include="Humanizer" Version="3.0.10" />
+    <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
+    <PackageReference Include="Markdig" Version="0.23.0" />
+    <PackageReference Include="MessagePack" Version="3.1.12" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.13" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="10.0.13" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.NewtonsoftJson" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Diagnostics.Runtime" Version="2.0.161401" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.ObjectPool" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Toolkit.HighPerformance" Version="7.1.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="NUnit" Version="4.6.1" />
+    <PackageReference Include="OpenTabletDriver" Version="0.6.7" />
+    <PackageReference Include="ppy.managed-midi" Version="1.10.2" />
+    <PackageReference Include="ppy.ManagedBass" Version="2022.1216.0" />
+    <PackageReference Include="ppy.ManagedBass.Fx" Version="2022.1216.0" />
+    <PackageReference Include="ppy.ManagedBass.Mix" Version="2022.1216.0" />
+    <PackageReference Include="ppy.ManagedBass.Wasapi" Version="2022.1216.0" />
+    <PackageReference Include="ppy.osu.Game.Resources" Version="2026.1112.1" Condition="'$(OsuWasmTrimGameResources)' != 'true'" />
+    <PackageReference Include="ppy.osuTK.NS20" Version="1.0.211" />
+    <PackageReference Include="ppy.SDL2-CS" Version="1.0.741-alpha" />
+    <PackageReference Include="ppy.SDL3-CS" Version="2026.1002.1" />
+    <PackageReference Include="ppy.Veldrid" Version="4.9.69-ga405fe8484" />
+    <PackageReference Include="ppy.Veldrid.SPIRV" Version="1.0.15-g5911265ec3" />
+    <PackageReference Include="Sentry" Version="6.11.0" />
+    <PackageReference Include="SharpCompress" Version="0.50.4" />
+    <PackageReference Include="SharpFNT" Version="2.0.0" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.11">
+      <NoWarn>NU1902,NU1903</NoWarn>
+    </PackageReference>
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" ExcludeAssets="build;buildTransitive" />
+    <PackageReference Include="StbiSharp" Version="1.2.3" />
+    <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+    <PackageReference Include="System.Numerics.Tensors" Version="10.0.11" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+  </ItemGroup>
+
+  <Target Name="_InvalidateStaleWebcilOnAotModeChange"
+          BeforeTargets="PrepareForPublish;ResolvePublishRelatedStaticWebAssets"
+          Condition="'$(WasmBuildingForNestedPublish)' != 'true'">
+    <PropertyGroup>
+      <_OsuWasmPublishModeMarker>$(IntermediateOutputPath)webcil\publish.aot-mode</_OsuWasmPublishModeMarker>
+      <_OsuWasmPublishModeValue>AOT=$(RunAOTCompilation);Trim=$(PublishTrimmed);Threads=$(WasmEnableThreads);Dangerous=$(EnableDangerousFeatures)</_OsuWasmPublishModeValue>
+      <_OsuWasmPrevPublishModeValue Condition="Exists('$(_OsuWasmPublishModeMarker)')">$([System.IO.File]::ReadAllText('$(_OsuWasmPublishModeMarker)').Trim())</_OsuWasmPrevPublishModeValue>
+    </PropertyGroup>
+    <RemoveDir Directories="$(IntermediateOutputPath)webcil\publish;$(IntermediateOutputPath)compressed\publish"
+               Condition="'$(_OsuWasmPrevPublishModeValue)' != '$(_OsuWasmPublishModeValue)'" />
+    <MakeDir Directories="$(IntermediateOutputPath)webcil"
+             Condition="'$(_OsuWasmPrevPublishModeValue)' != '$(_OsuWasmPublishModeValue)'" />
+    <WriteLinesToFile File="$(_OsuWasmPublishModeMarker)"
+                      Lines="$(_OsuWasmPublishModeValue)"
+                      Overwrite="true"
+                      Condition="'$(_OsuWasmPrevPublishModeValue)' != '$(_OsuWasmPublishModeValue)'" />
+  </Target>
+
+  <Target Name="IncludeOsuWasmFrontendStaticWebAssets"
+          AfterTargets="ResolveProjectStaticWebAssets"
+          BeforeTargets="AssignTargetPaths"
+          Condition="'$(NoBuild)' != 'true' And Exists('$(OsuWasmFrontendDir)')">
+    <ItemGroup>
+      <_OsuWasmFrontendRaw Include="$(OsuWasmFrontendDir)\**\*" />
+      <_OsuWasmFrontendRaw Update="@(_OsuWasmFrontendRaw)">
+        <RelativePath>$([System.String]::Copy('%(RecursiveDir)%(Filename)%(Extension)').Replace('\', '/'))</RelativePath>
+        <OriginalItemSpec>%(Identity)</OriginalItemSpec>
+      </_OsuWasmFrontendRaw>
+    </ItemGroup>
+
+    <DefineStaticWebAssets
+      CandidateAssets="@(_OsuWasmFrontendRaw)"
+      FingerprintCandidates="$(StaticWebAssetsFingerprintContent)"
+      FingerprintPatterns="@(StaticWebAssetFingerprintPattern)"
+      SourceId="$(PackageId)"
+      SourceType="Computed"
+      ContentRoot="$(OsuWasmFrontendDir)\"
+      BasePath="$(StaticWebAssetBasePath)"
+      AssetMergeSource="$(StaticWebAssetMergeTarget)">
+      <Output TaskParameter="Assets" ItemName="StaticWebAsset" />
+      <Output TaskParameter="Assets" ItemName="_OsuWasmFrontendStaticWebAsset" />
+    </DefineStaticWebAssets>
+
+    <DefineStaticWebAssetEndpoints
+      CandidateAssets="@(_OsuWasmFrontendStaticWebAsset)"
+      ContentTypeMappings="@(StaticWebAssetContentTypeMapping)">
+      <Output TaskParameter="Endpoints" ItemName="StaticWebAssetEndpoint" />
+    </DefineStaticWebAssetEndpoints>
+  </Target>
+
+  <Import Project="..\OsuWasm.Patcher.targets" />
+</Project>

@@ -1,0 +1,76 @@
+{
+  "module": "audio",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "game-bass-create-stream-callbacks",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "CreateStream",
+      "targetParameters": [
+        "ManagedBass.StreamSystem",
+        "ManagedBass.BassFlags",
+        "ManagedBass.FileProcedures",
+        "System.IntPtr"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassCreateStream"
+    },
+    {
+      "id": "game-bass-channel-get-info-ret",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetInfo",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "ManagedBass.ChannelInfo",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetInfoRet"
+    },
+    {
+      "id": "game-bass-stream-free",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "StreamFree",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassStreamFree"
+    },
+    {
+      "id": "game-bass-channel-get-length",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetLength",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.PositionFlags"
+      ],
+      "targetReturnType": "System.Int64",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetLength"
+    },
+    {
+      "id": "game-bass-channel-bytes-2-seconds",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelBytes2Seconds",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int64"
+      ],
+      "targetReturnType": "System.Double",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelBytes2Seconds"
+    }
+  ]
+}

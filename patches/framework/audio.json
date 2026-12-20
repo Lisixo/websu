@@ -1,0 +1,907 @@
+{
+  "module": "audio",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "bass-init",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "Init",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int32",
+        "ManagedBass.DeviceInitFlags",
+        "System.IntPtr",
+        "System.IntPtr"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassInit"
+    },
+    {
+      "id": "bass-free",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "Free",
+      "targetParameters": [],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassFree"
+    },
+    {
+      "id": "bass-configure-int",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "Configure",
+      "targetParameters": [
+        "ManagedBass.Configuration",
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassConfigureInt"
+    },
+    {
+      "id": "bass-configure-bool",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "Configure",
+      "targetParameters": [
+        "ManagedBass.Configuration",
+        "System.Boolean"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassConfigureBool"
+    },
+    {
+      "id": "bass-get-current-device",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "get_CurrentDevice",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetCurrentDevice"
+    },
+    {
+      "id": "bass-set-current-device",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "set_CurrentDevice",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassSetCurrentDevice"
+    },
+    {
+      "id": "bass-get-device-count",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "get_DeviceCount",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetDeviceCount"
+    },
+    {
+      "id": "bass-get-device-info-out",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "GetDeviceInfo",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.DeviceInfo&"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetDeviceInfoOut"
+    },
+    {
+      "id": "bass-get-device-info",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "GetDeviceInfo",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "ManagedBass.DeviceInfo",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetDeviceInfo"
+    },
+    {
+      "id": "deviceinfo-get-name",
+      "enabled": true,
+      "targetType": "ManagedBass.DeviceInfo",
+      "targetMethod": "get_Name",
+      "targetParameters": [],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "DeviceInfoGetName"
+    },
+    {
+      "id": "deviceinfo-get-driver",
+      "enabled": true,
+      "targetType": "ManagedBass.DeviceInfo",
+      "targetMethod": "get_Driver",
+      "targetParameters": [],
+      "targetReturnType": "System.String",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "DeviceInfoGetDriver"
+    },
+    {
+      "id": "bass-get-last-error",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "get_LastError",
+      "targetParameters": [],
+      "targetReturnType": "ManagedBass.Errors",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetLastError"
+    },
+    {
+      "id": "bass-get-version",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "get_Version",
+      "targetParameters": [],
+      "targetReturnType": "System.Version",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetVersion"
+    },
+    {
+      "id": "bass-get-device-buffer-length",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "get_DeviceBufferLength",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetDeviceBufferLength"
+    },
+    {
+      "id": "bass-set-device-buffer-length",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "set_DeviceBufferLength",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassSetDeviceBufferLength"
+    },
+    {
+      "id": "bass-get-update-period",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "get_UpdatePeriod",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetUpdatePeriod"
+    },
+    {
+      "id": "bass-set-update-period",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "set_UpdatePeriod",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassSetUpdatePeriod"
+    },
+    {
+      "id": "bass-get-playback-buffer-length",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "get_PlaybackBufferLength",
+      "targetParameters": [],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetPlaybackBufferLength"
+    },
+    {
+      "id": "bass-set-playback-buffer-length",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "set_PlaybackBufferLength",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassSetPlaybackBufferLength"
+    },
+    {
+      "id": "bass-set-device-nonstop",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "set_DeviceNonStop",
+      "targetParameters": [
+        "System.Boolean"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassSetDeviceNonStop"
+    },
+    {
+      "id": "bass-get-cpu-usage",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "get_CPUUsage",
+      "targetParameters": [],
+      "targetReturnType": "System.Double",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassGetCpuUsage"
+    },
+    {
+      "id": "bass-channel-flags",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelFlags",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.BassFlags",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "ManagedBass.BassFlags",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelFlags"
+    },
+    {
+      "id": "bass-channel-get-attribute",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetAttribute",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.ChannelAttribute",
+        "System.Single&"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetAttribute"
+    },
+    {
+      "id": "bass-channel-set-attribute",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelSetAttribute",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.ChannelAttribute",
+        "System.Single"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelSetAttribute"
+    },
+    {
+      "id": "bass-channel-get-attribute-double",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetAttribute",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.ChannelAttribute"
+      ],
+      "targetReturnType": "System.Double",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetAttributeDouble"
+    },
+    {
+      "id": "bass-channel-set-attribute-double",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelSetAttribute",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.ChannelAttribute",
+        "System.Double"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelSetAttributeDouble"
+    },
+    {
+      "id": "bass-channel-play",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelPlay",
+      "targetParameters": [
+        "System.Int32",
+        "System.Boolean"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelPlay"
+    },
+    {
+      "id": "bass-channel-pause",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelPause",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelPause"
+    },
+    {
+      "id": "bass-channel-stop",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelStop",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelStop"
+    },
+    {
+      "id": "bass-channel-is-active",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelIsActive",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "ManagedBass.PlaybackState",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelIsActive"
+    },
+    {
+      "id": "bass-channel-get-length",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetLength",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.PositionFlags"
+      ],
+      "targetReturnType": "System.Int64",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetLength"
+    },
+    {
+      "id": "bass-channel-get-position",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetPosition",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.PositionFlags"
+      ],
+      "targetReturnType": "System.Int64",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetPosition"
+    },
+    {
+      "id": "bass-channel-set-position",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelSetPosition",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int64",
+        "ManagedBass.PositionFlags"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelSetPosition"
+    },
+    {
+      "id": "bass-channel-bytes-2-seconds",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelBytes2Seconds",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int64"
+      ],
+      "targetReturnType": "System.Double",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelBytes2Seconds"
+    },
+    {
+      "id": "bass-channel-seconds-2-bytes",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelSeconds2Bytes",
+      "targetParameters": [
+        "System.Int32",
+        "System.Double"
+      ],
+      "targetReturnType": "System.Int64",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelSeconds2Bytes"
+    },
+    {
+      "id": "bass-channel-set-device",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelSetDevice",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelSetDevice"
+    },
+    {
+      "id": "bass-stream-free",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "StreamFree",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassStreamFree"
+    },
+    {
+      "id": "bass-sample-free",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "SampleFree",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassSampleFree"
+    },
+    {
+      "id": "bassmix-get-version",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "get_Version",
+      "targetParameters": [],
+      "targetReturnType": "System.Version",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixGetVersion"
+    },
+    {
+      "id": "bassmix-create-mixer-stream",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "CreateMixerStream",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int32",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixCreateMixerStream"
+    },
+    {
+      "id": "bassmix-mixer-add-channel",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "MixerAddChannel",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int32",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixMixerAddChannel"
+    },
+    {
+      "id": "bassmix-mixer-remove-channel",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "MixerRemoveChannel",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixMixerRemoveChannel"
+    },
+    {
+      "id": "bassmix-channel-flags",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelFlags",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.BassFlags",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "ManagedBass.BassFlags",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelFlags"
+    },
+    {
+      "id": "bassmix-channel-add-flag",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelAddFlag",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelAddFlag"
+    },
+    {
+      "id": "bassmix-channel-remove-flag",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelRemoveFlag",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelRemoveFlag"
+    },
+    {
+      "id": "bassmix-channel-has-flag",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelHasFlag",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelHasFlag"
+    },
+    {
+      "id": "bassfx-get-version",
+      "enabled": true,
+      "targetType": "ManagedBass.Fx.BassFx",
+      "targetMethod": "get_Version",
+      "targetParameters": [],
+      "targetReturnType": "System.Version",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassFxGetVersion"
+    },
+    {
+      "id": "bass-create-stream-callbacks",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "CreateStream",
+      "targetParameters": [
+        "ManagedBass.StreamSystem",
+        "ManagedBass.BassFlags",
+        "ManagedBass.FileProcedures",
+        "System.IntPtr"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassCreateStream"
+    },
+    {
+      "id": "bass-channel-get-info",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetInfo",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.ChannelInfo&"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetInfo"
+    },
+    {
+      "id": "bass-channel-get-level",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetLevel",
+      "targetParameters": [
+        "System.Int32",
+        "System.Single[]",
+        "System.Single",
+        "ManagedBass.LevelRetrievalFlags"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetLevel"
+    },
+    {
+      "id": "bass-channel-get-data-float",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetData",
+      "targetParameters": [
+        "System.Int32",
+        "System.Single[]",
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetDataFloat"
+    },
+    {
+      "id": "bass-channel-get-data-ptr",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelGetData",
+      "targetParameters": [
+        "System.Int32",
+        "System.IntPtr",
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelGetDataPtr"
+    },
+    {
+      "id": "bass-channel-set-fx",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelSetFX",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.EffectType",
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelSetFX"
+    },
+    {
+      "id": "bass-fx-set-parameters",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "FXSetParameters",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.IEffectParameter"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassFXSetParameters"
+    },
+    {
+      "id": "bass-channel-remove-fx",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "ChannelRemoveFX",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassChannelRemoveFX"
+    },
+    {
+      "id": "bass-sample-load",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "SampleLoad",
+      "targetParameters": [
+        "System.IntPtr",
+        "System.Int64",
+        "System.Int32",
+        "System.Int32",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassSampleLoad"
+    },
+    {
+      "id": "bass-sample-get-channel",
+      "enabled": true,
+      "targetType": "ManagedBass.Bass",
+      "targetMethod": "SampleGetChannel",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassSampleGetChannel"
+    },
+    {
+      "id": "bassfx-tempo-create",
+      "enabled": true,
+      "targetType": "ManagedBass.Fx.BassFx",
+      "targetMethod": "TempoCreate",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassFxTempoCreate"
+    },
+    {
+      "id": "bassfx-reverse-create",
+      "enabled": true,
+      "targetType": "ManagedBass.Fx.BassFx",
+      "targetMethod": "ReverseCreate",
+      "targetParameters": [
+        "System.Int32",
+        "System.Single",
+        "ManagedBass.BassFlags"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassFxReverseCreate"
+    },
+    {
+      "id": "bassmix-channel-get-position",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelGetPosition",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.PositionFlags"
+      ],
+      "targetReturnType": "System.Int64",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelGetPosition"
+    },
+    {
+      "id": "bassmix-channel-set-position",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelSetPosition",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int64",
+        "ManagedBass.PositionFlags"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelSetPosition"
+    },
+    {
+      "id": "bassmix-channel-set-sync",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelSetSync",
+      "targetParameters": [
+        "System.Int32",
+        "ManagedBass.SyncFlags",
+        "System.Int64",
+        "ManagedBass.SyncProcedure",
+        "System.IntPtr"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelSetSync"
+    },
+    {
+      "id": "bassmix-channel-remove-sync",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelRemoveSync",
+      "targetParameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelRemoveSync"
+    },
+    {
+      "id": "bassmix-channel-get-level",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelGetLevel",
+      "targetParameters": [
+        "System.Int32",
+        "System.Single[]",
+        "System.Single",
+        "ManagedBass.LevelRetrievalFlags"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelGetLevel"
+    },
+    {
+      "id": "bassmix-channel-get-data-float",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "ChannelGetData",
+      "targetParameters": [
+        "System.Int32",
+        "System.Single[]",
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixChannelGetData"
+    },
+    {
+      "id": "bassmix-mixer-get-channels",
+      "enabled": true,
+      "targetType": "ManagedBass.Mix.BassMix",
+      "targetMethod": "MixerGetChannels",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Int32[]",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.Audio.ManagedBassProxy",
+      "replacementMethod": "BassMixMixerGetChannels"
+    }
+  ]
+}

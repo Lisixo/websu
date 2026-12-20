@@ -1,0 +1,43 @@
+{
+  "module": "database",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "game-sqlite-batteries-init",
+      "enabled": true,
+      "targetType": "SQLitePCL.Batteries_V2",
+      "targetMethod": "Init",
+      "targetParameters": [],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "NoOpVoid"
+    },
+    {
+      "id": "game-sqlite-config",
+      "enabled": true,
+      "targetType": "SQLitePCL.raw",
+      "targetMethod": "sqlite3_config",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Int32",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "ReturnZeroOnBrowser"
+    },
+    {
+      "id": "game-sqlite-is-at-least-version",
+      "enabled": true,
+      "targetType": "osu.Game.Beatmaps.LocalCachedBeatmapMetadataSource",
+      "targetMethod": "IsAtLeastVersion",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "ReturnFalseOnBrowser"
+    }
+  ]
+}

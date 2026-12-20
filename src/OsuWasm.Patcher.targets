@@ -1,0 +1,250 @@
+<Project>
+  <PropertyGroup>
+    <OsuWasmRepoRoot Condition="'$(OsuWasmRepoRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</OsuWasmRepoRoot>
+    <OsuWasmBuildDir Condition="'$(OsuWasmBuildDir)' == ''">$(OsuWasmRepoRoot)\build</OsuWasmBuildDir>
+    <OsuWasmArtifactsDir Condition="'$(OsuWasmArtifactsDir)' == ''">$(OsuWasmBuildDir)\artifacts</OsuWasmArtifactsDir>
+    <OsuWasmPatchesDir Condition="'$(OsuWasmPatchesDir)' == ''">$(OsuWasmRepoRoot)\patches</OsuWasmPatchesDir>
+
+    <_OsuWasmConfigPivot Condition="'$(Configuration)' != ''">$(Configuration.ToLowerInvariant())</_OsuWasmConfigPivot>
+    <_OsuWasmConfigPivot Condition="'$(_OsuWasmConfigPivot)' == ''">debug</_OsuWasmConfigPivot>
+
+    <OsuWasmPatcherProject>$(OsuWasmRepoRoot)\src\OsuWasm.Patcher\OsuWasm.Patcher.csproj</OsuWasmPatcherProject>
+    <OsuWasmPatcherAssetsFile>$(OsuWasmBuildDir)\obj\OsuWasm.Patcher\project.assets.json</OsuWasmPatcherAssetsFile>
+    <_OsuWasmPatcherRemoveProperties>RuntimeIdentifier;SelfContained;PublishSingleFile;PublishTrimmed;PublishAot;RunAOTCompilation;PublishDir;TargetFramework;RestoreGraphProjectInput;WasmBuildingForNestedPublish</_OsuWasmPatcherRemoveProperties>
+    <OsuWasmPatcherDll>$(OsuWasmBuildDir)\bin\OsuWasm.Patcher\$(_OsuWasmConfigPivot)\OsuWasm.Patcher.dll</OsuWasmPatcherDll>
+    <OsuWasmPatchRules>$(OsuWasmPatchesDir)\framework</OsuWasmPatchRules>
+    <OsuWasmInputFrameworkDll>$(OsuWasmArtifactsDir)\input\osu.Framework.dll</OsuWasmInputFrameworkDll>
+    <OsuWasmRefFrameworkDll>$(OsuWasmArtifactsDir)\patched\osu.Framework.ref.dll</OsuWasmRefFrameworkDll>
+    <OsuWasmPatchedFrameworkDll>$(OsuWasmArtifactsDir)\patched\osu.Framework.dll</OsuWasmPatchedFrameworkDll>
+    <OsuWasmPatchReportJson>$(OsuWasmArtifactsDir)\patched\osu.Framework.patch-report.json</OsuWasmPatchReportJson>
+    <OsuWasmCoreDll>$(OsuWasmBuildDir)\bin\OsuWasm.Core\$(_OsuWasmConfigPivot)\OsuWasm.Core.dll</OsuWasmCoreDll>
+    <OsuWasmRealmDll>$(OsuWasmBuildDir)\bin\OsuWasm.Realm\$(_OsuWasmConfigPivot)\Realm.dll</OsuWasmRealmDll>
+    <OsuWasmDepsSearchDir>$(OsuWasmRepoRoot)\external\osu-framework\SampleGame\bin\$(Configuration)\net10.0</OsuWasmDepsSearchDir>
+    <OsuWasmDepsSearchDir Condition="!Exists('$(OsuWasmDepsSearchDir)\SampleGame.deps.json')">$(OsuWasmRepoRoot)\external\osu-framework\SampleGame\bin\Release\net10.0</OsuWasmDepsSearchDir>
+
+    <OsuWasmGamePatchRules>$(OsuWasmPatchesDir)\game</OsuWasmGamePatchRules>
+    <OsuWasmInputGameDll>$(OsuWasmArtifactsDir)\input\osu.Game.dll</OsuWasmInputGameDll>
+    <OsuWasmRefGameDll>$(OsuWasmArtifactsDir)\patched\osu.Game.ref.dll</OsuWasmRefGameDll>
+    <OsuWasmPatchedGameDll>$(OsuWasmArtifactsDir)\patched\osu.Game.dll</OsuWasmPatchedGameDll>
+    <OsuWasmGamePatchReportJson>$(OsuWasmArtifactsDir)\patched\osu.Game.patch-report.json</OsuWasmGamePatchReportJson>
+    <OsuWasmInputGameResourcesDll>$(OsuWasmArtifactsDir)\input\osu.Game.Resources.dll</OsuWasmInputGameResourcesDll>
+    <OsuWasmPatchedGameResourcesDll>$(OsuWasmArtifactsDir)\patched\osu.Game.Resources.dll</OsuWasmPatchedGameResourcesDll>
+    <OsuWasmGameDepsSearchDir>$(OsuWasmRepoRoot)\external\osu\osu.Game\bin\$(Configuration)\net10.0</OsuWasmGameDepsSearchDir>
+    <OsuWasmGameDepsSearchDir Condition="!Exists('$(OsuWasmGameDepsSearchDir)\osu.Game.deps.json')">$(OsuWasmRepoRoot)\external\osu\osu.Game\bin\Release\net10.0</OsuWasmGameDepsSearchDir>
+
+    <OsuWasmRulesetOsuPatchRules>$(OsuWasmPatchesDir)\rulesets\osu</OsuWasmRulesetOsuPatchRules>
+    <OsuWasmInputRulesetOsuDll>$(OsuWasmArtifactsDir)\input\osu.Game.Rulesets.Osu.dll</OsuWasmInputRulesetOsuDll>
+    <OsuWasmPatchedRulesetOsuDll>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Osu.dll</OsuWasmPatchedRulesetOsuDll>
+    <OsuWasmRulesetOsuPatchReportJson>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Osu.patch-report.json</OsuWasmRulesetOsuPatchReportJson>
+    <OsuWasmRulesetOsuDepsSearchDir>$(OsuWasmRepoRoot)\external\osu\osu.Game.Rulesets.Osu\bin\$(Configuration)\net10.0</OsuWasmRulesetOsuDepsSearchDir>
+    <OsuWasmRulesetOsuDepsSearchDir Condition="!Exists('$(OsuWasmRulesetOsuDepsSearchDir)\osu.Game.Rulesets.Osu.deps.json')">$(OsuWasmRepoRoot)\external\osu\osu.Game.Rulesets.Osu\bin\Release\net10.0</OsuWasmRulesetOsuDepsSearchDir>
+
+    <OsuWasmRulesetTaikoPatchRules>$(OsuWasmPatchesDir)\rulesets\taiko</OsuWasmRulesetTaikoPatchRules>
+    <OsuWasmInputRulesetTaikoDll>$(OsuWasmArtifactsDir)\input\osu.Game.Rulesets.Taiko.dll</OsuWasmInputRulesetTaikoDll>
+    <OsuWasmPatchedRulesetTaikoDll>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Taiko.dll</OsuWasmPatchedRulesetTaikoDll>
+    <OsuWasmRulesetTaikoPatchReportJson>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Taiko.patch-report.json</OsuWasmRulesetTaikoPatchReportJson>
+    <OsuWasmRulesetTaikoDepsSearchDir>$(OsuWasmRepoRoot)\external\osu\osu.Game.Rulesets.Taiko\bin\$(Configuration)\net10.0</OsuWasmRulesetTaikoDepsSearchDir>
+    <OsuWasmRulesetTaikoDepsSearchDir Condition="!Exists('$(OsuWasmRulesetTaikoDepsSearchDir)\osu.Game.Rulesets.Taiko.deps.json')">$(OsuWasmRepoRoot)\external\osu\osu.Game.Rulesets.Taiko\bin\Release\net10.0</OsuWasmRulesetTaikoDepsSearchDir>
+
+    <OsuWasmRulesetCatchPatchRules>$(OsuWasmPatchesDir)\rulesets\catch</OsuWasmRulesetCatchPatchRules>
+    <OsuWasmInputRulesetCatchDll>$(OsuWasmArtifactsDir)\input\osu.Game.Rulesets.Catch.dll</OsuWasmInputRulesetCatchDll>
+    <OsuWasmPatchedRulesetCatchDll>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Catch.dll</OsuWasmPatchedRulesetCatchDll>
+    <OsuWasmRulesetCatchPatchReportJson>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Catch.patch-report.json</OsuWasmRulesetCatchPatchReportJson>
+    <OsuWasmRulesetCatchDepsSearchDir>$(OsuWasmRepoRoot)\external\osu\osu.Game.Rulesets.Catch\bin\$(Configuration)\net10.0</OsuWasmRulesetCatchDepsSearchDir>
+    <OsuWasmRulesetCatchDepsSearchDir Condition="!Exists('$(OsuWasmRulesetCatchDepsSearchDir)\osu.Game.Rulesets.Catch.deps.json')">$(OsuWasmRepoRoot)\external\osu\osu.Game.Rulesets.Catch\bin\Release\net10.0</OsuWasmRulesetCatchDepsSearchDir>
+
+    <OsuWasmRulesetManiaPatchRules>$(OsuWasmPatchesDir)\rulesets\mania</OsuWasmRulesetManiaPatchRules>
+    <OsuWasmInputRulesetManiaDll>$(OsuWasmArtifactsDir)\input\osu.Game.Rulesets.Mania.dll</OsuWasmInputRulesetManiaDll>
+    <OsuWasmPatchedRulesetManiaDll>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Mania.dll</OsuWasmPatchedRulesetManiaDll>
+    <OsuWasmRulesetManiaPatchReportJson>$(OsuWasmArtifactsDir)\patched\osu.Game.Rulesets.Mania.patch-report.json</OsuWasmRulesetManiaPatchReportJson>
+    <OsuWasmRulesetManiaDepsSearchDir>$(OsuWasmRepoRoot)\external\osu\osu.Game.Rulesets.Mania\bin\$(Configuration)\net10.0</OsuWasmRulesetManiaDepsSearchDir>
+    <OsuWasmRulesetManiaDepsSearchDir Condition="!Exists('$(OsuWasmRulesetManiaDepsSearchDir)\osu.Game.Rulesets.Mania.deps.json')">$(OsuWasmRepoRoot)\external\osu\osu.Game.Rulesets.Mania\bin\Release\net10.0</OsuWasmRulesetManiaDepsSearchDir>
+
+    <OsuWasmFailOnMismatch Condition="'$(OsuWasmFailOnMismatch)' == ''">false</OsuWasmFailOnMismatch>
+    <OsuWasmSkipAutoPatch Condition="'$(OsuWasmSkipAutoPatch)' == ''">false</OsuWasmSkipAutoPatch>
+    <OsuWasmTrimGameResources Condition="'$(OsuWasmTrimGameResources)' == ''">false</OsuWasmTrimGameResources>
+    <OsuWasmDisabledModules Condition="'$(OsuWasmDisabledModules)' == ''"></OsuWasmDisabledModules>
+    <OsuWasmDisabledPatches Condition="'$(OsuWasmDisabledPatches)' == ''"></OsuWasmDisabledPatches>
+
+    <_OsuWasmStrictArg Condition="'$(OsuWasmFailOnMismatch)' == 'true'"> --fail-on-mismatch</_OsuWasmStrictArg>
+    <_OsuWasmDisableModuleArg Condition="'$(OsuWasmDisabledModules)' != ''"> --disable-module "$(OsuWasmDisabledModules)"</_OsuWasmDisableModuleArg>
+    <_OsuWasmDisablePatchArg Condition="'$(OsuWasmDisabledPatches)' != ''"> --disable-patch "$(OsuWasmDisabledPatches)"</_OsuWasmDisablePatchArg>
+    <_OsuWasmCommonPatchArgs>$(_OsuWasmStrictArg)$(_OsuWasmDisableModuleArg)$(_OsuWasmDisablePatchArg)</_OsuWasmCommonPatchArgs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_OsuWasmFrameworkPatchFiles Include="$(OsuWasmPatchRules)\**\*.json" />
+    <_OsuWasmGamePatchFiles Include="$(OsuWasmGamePatchRules)\**\*.json" />
+    <_OsuWasmRulesetOsuPatchFiles Include="$(OsuWasmRulesetOsuPatchRules)\**\*.json" />
+    <_OsuWasmRulesetTaikoPatchFiles Include="$(OsuWasmRulesetTaikoPatchRules)\**\*.json" />
+    <_OsuWasmRulesetCatchPatchFiles Include="$(OsuWasmRulesetCatchPatchRules)\**\*.json" />
+    <_OsuWasmRulesetManiaPatchFiles Include="$(OsuWasmRulesetManiaPatchRules)\**\*.json" />
+  </ItemGroup>
+
+  <Target Name="RestoreOsuWasmPatcher"
+          BeforeTargets="Restore"
+          Condition="'$(OsuWasmSkipAutoPatch)' != 'true' And ('$(OsuWasmPrepareFrameworkRef)' == 'true' Or '$(OsuWasmPrepareGameRef)' == 'true' Or '$(OsuWasmPatchFramework)' == 'true' Or '$(OsuWasmPatchGame)' == 'true')">
+    <MSBuild Projects="$(OsuWasmPatcherProject)"
+             Targets="Restore"
+             Properties="Configuration=$(Configuration);ExcludeRestorePackageImports=true"
+             RemoveProperties="$(_OsuWasmPatcherRemoveProperties)" />
+  </Target>
+
+  <Target Name="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmSkipAutoPatch)' != 'true' And ('$(OsuWasmPrepareFrameworkRef)' == 'true' Or '$(OsuWasmPrepareGameRef)' == 'true' Or '$(OsuWasmPatchFramework)' == 'true' Or '$(OsuWasmPatchGame)' == 'true')">
+    <MSBuild Projects="$(OsuWasmPatcherProject)"
+             Targets="Restore"
+             Properties="Configuration=$(Configuration);ExcludeRestorePackageImports=true"
+             RemoveProperties="$(_OsuWasmPatcherRemoveProperties)"
+             Condition="!Exists('$(OsuWasmPatcherAssetsFile)')" />
+    <MSBuild Projects="$(OsuWasmPatcherProject)"
+             Targets="Build"
+             Properties="Configuration=$(Configuration)"
+             RemoveProperties="$(_OsuWasmPatcherRemoveProperties)" />
+  </Target>
+
+  <Target Name="PrepareOsuFrameworkRef"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPrepareFrameworkRef)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputFrameworkDll);@(_OsuWasmFrameworkPatchFiles);$(OsuWasmPatcherDll)"
+          Outputs="$(OsuWasmRefFrameworkDll)">
+    <Error Condition="!Exists('$(OsuWasmInputFrameworkDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputFrameworkDll)'. Build SampleGame or run scripts/build-osu-framework-wasm.ps1 first." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] Preparing reference assembly -&gt; $(OsuWasmRefFrameworkDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --prepare-ref --input &quot;$(OsuWasmInputFrameworkDll)&quot; --output &quot;$(OsuWasmRefFrameworkDll)&quot; --rules &quot;$(OsuWasmPatchRules)&quot; --search-dir &quot;$(OsuWasmDepsSearchDir)&quot;"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="PrepareOsuGameRef"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPrepareGameRef)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputGameDll);@(_OsuWasmGamePatchFiles);$(OsuWasmPatcherDll)"
+          Outputs="$(OsuWasmRefGameDll)">
+    <Error Condition="!Exists('$(OsuWasmInputGameDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputGameDll)'. Build external/osu/osu.Game/osu.Game.csproj first." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] Preparing game reference assembly -&gt; $(OsuWasmRefGameDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --prepare-ref --input &quot;$(OsuWasmInputGameDll)&quot; --output &quot;$(OsuWasmRefGameDll)&quot; --rules &quot;$(OsuWasmGamePatchRules)&quot; --search-dir &quot;$(OsuWasmGameDepsSearchDir)&quot;"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="PatchOsuFrameworkAssembly"
+          AfterTargets="ResolveProjectReferences"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPatchFramework)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputFrameworkDll);@(_OsuWasmFrameworkPatchFiles);$(OsuWasmPatcherDll);$(OsuWasmCoreDll)"
+          Outputs="$(OsuWasmPatchedFrameworkDll)">
+    <Error Condition="!Exists('$(OsuWasmInputFrameworkDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputFrameworkDll)'. Build SampleGame or run scripts/build-osu-framework-wasm.ps1 first." />
+    <Error Condition="!Exists('$(OsuWasmCoreDll)')"
+           Text="Missing core assembly '$(OsuWasmCoreDll)'." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] IL-patching osu.Framework.dll -&gt; $(OsuWasmPatchedFrameworkDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --input &quot;$(OsuWasmInputFrameworkDll)&quot; --output &quot;$(OsuWasmPatchedFrameworkDll)&quot; --shims &quot;$(OsuWasmCoreDll)&quot; --rules &quot;$(OsuWasmPatchRules)&quot; --search-dir &quot;$(OsuWasmDepsSearchDir)&quot; --report-json &quot;$(OsuWasmPatchReportJson)&quot;$(_OsuWasmCommonPatchArgs)"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="PatchOsuGameAssembly"
+          AfterTargets="ResolveProjectReferences"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPatchGame)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputGameDll);@(_OsuWasmGamePatchFiles);$(OsuWasmPatcherDll);$(OsuWasmCoreDll);$(OsuWasmRealmDll)"
+          Outputs="$(OsuWasmPatchedGameDll)">
+    <Error Condition="!Exists('$(OsuWasmInputGameDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputGameDll)'. Build external/osu/osu.Game/osu.Game.csproj first." />
+    <Error Condition="!Exists('$(OsuWasmCoreDll)')"
+           Text="Missing core assembly '$(OsuWasmCoreDll)'." />
+    <Error Condition="!Exists('$(OsuWasmRealmDll)')"
+           Text="Missing realm assembly '$(OsuWasmRealmDll)'." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] IL-patching osu.Game.dll -&gt; $(OsuWasmPatchedGameDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --input &quot;$(OsuWasmInputGameDll)&quot; --output &quot;$(OsuWasmPatchedGameDll)&quot; --shims &quot;$(OsuWasmCoreDll)&quot; --rules &quot;$(OsuWasmGamePatchRules)&quot; --search-dir &quot;$(OsuWasmGameDepsSearchDir)&quot; --report-json &quot;$(OsuWasmGamePatchReportJson)&quot; --verify-replacement &quot;$(OsuWasmRealmDll)&quot;$(_OsuWasmCommonPatchArgs)"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="PatchOsuRulesetOsuAssembly"
+          AfterTargets="ResolveProjectReferences"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPatchGame)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputRulesetOsuDll);@(_OsuWasmRulesetOsuPatchFiles);$(OsuWasmPatcherDll);$(OsuWasmCoreDll);$(OsuWasmRealmDll)"
+          Outputs="$(OsuWasmPatchedRulesetOsuDll)">
+    <Error Condition="!Exists('$(OsuWasmInputRulesetOsuDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputRulesetOsuDll)'. Build external/osu/osu.Game.Rulesets.Osu/osu.Game.Rulesets.Osu.csproj first." />
+    <Error Condition="!Exists('$(OsuWasmCoreDll)')"
+           Text="Missing core assembly '$(OsuWasmCoreDll)'." />
+    <Error Condition="!Exists('$(OsuWasmRealmDll)')"
+           Text="Missing realm assembly '$(OsuWasmRealmDll)'." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] IL-patching osu.Game.Rulesets.Osu.dll -&gt; $(OsuWasmPatchedRulesetOsuDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --input &quot;$(OsuWasmInputRulesetOsuDll)&quot; --output &quot;$(OsuWasmPatchedRulesetOsuDll)&quot; --shims &quot;$(OsuWasmCoreDll)&quot; --rules &quot;$(OsuWasmRulesetOsuPatchRules)&quot; --search-dir &quot;$(OsuWasmRulesetOsuDepsSearchDir)&quot; --report-json &quot;$(OsuWasmRulesetOsuPatchReportJson)&quot; --verify-replacement &quot;$(OsuWasmRealmDll)&quot;$(_OsuWasmCommonPatchArgs)"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="PatchOsuRulesetTaikoAssembly"
+          AfterTargets="ResolveProjectReferences"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPatchGame)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputRulesetTaikoDll);@(_OsuWasmRulesetTaikoPatchFiles);$(OsuWasmPatcherDll);$(OsuWasmCoreDll);$(OsuWasmRealmDll)"
+          Outputs="$(OsuWasmPatchedRulesetTaikoDll)">
+    <Error Condition="!Exists('$(OsuWasmInputRulesetTaikoDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputRulesetTaikoDll)'. Build external/osu/osu.Game.Rulesets.Taiko/osu.Game.Rulesets.Taiko.csproj first." />
+    <Error Condition="!Exists('$(OsuWasmCoreDll)')"
+           Text="Missing core assembly '$(OsuWasmCoreDll)'." />
+    <Error Condition="!Exists('$(OsuWasmRealmDll)')"
+           Text="Missing realm assembly '$(OsuWasmRealmDll)'." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] IL-patching osu.Game.Rulesets.Taiko.dll -&gt; $(OsuWasmPatchedRulesetTaikoDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --input &quot;$(OsuWasmInputRulesetTaikoDll)&quot; --output &quot;$(OsuWasmPatchedRulesetTaikoDll)&quot; --shims &quot;$(OsuWasmCoreDll)&quot; --rules &quot;$(OsuWasmRulesetTaikoPatchRules)&quot; --search-dir &quot;$(OsuWasmRulesetTaikoDepsSearchDir)&quot; --report-json &quot;$(OsuWasmRulesetTaikoPatchReportJson)&quot; --verify-replacement &quot;$(OsuWasmRealmDll)&quot;$(_OsuWasmCommonPatchArgs)"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="PatchOsuRulesetCatchAssembly"
+          AfterTargets="ResolveProjectReferences"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPatchGame)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputRulesetCatchDll);@(_OsuWasmRulesetCatchPatchFiles);$(OsuWasmPatcherDll);$(OsuWasmCoreDll);$(OsuWasmRealmDll)"
+          Outputs="$(OsuWasmPatchedRulesetCatchDll)">
+    <Error Condition="!Exists('$(OsuWasmInputRulesetCatchDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputRulesetCatchDll)'. Build external/osu/osu.Game.Rulesets.Catch/osu.Game.Rulesets.Catch.csproj first." />
+    <Error Condition="!Exists('$(OsuWasmCoreDll)')"
+           Text="Missing core assembly '$(OsuWasmCoreDll)'." />
+    <Error Condition="!Exists('$(OsuWasmRealmDll)')"
+           Text="Missing realm assembly '$(OsuWasmRealmDll)'." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] IL-patching osu.Game.Rulesets.Catch.dll -&gt; $(OsuWasmPatchedRulesetCatchDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --input &quot;$(OsuWasmInputRulesetCatchDll)&quot; --output &quot;$(OsuWasmPatchedRulesetCatchDll)&quot; --shims &quot;$(OsuWasmCoreDll)&quot; --rules &quot;$(OsuWasmRulesetCatchPatchRules)&quot; --search-dir &quot;$(OsuWasmRulesetCatchDepsSearchDir)&quot; --report-json &quot;$(OsuWasmRulesetCatchPatchReportJson)&quot; --verify-replacement &quot;$(OsuWasmRealmDll)&quot;$(_OsuWasmCommonPatchArgs)"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="PatchOsuRulesetManiaAssembly"
+          AfterTargets="ResolveProjectReferences"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPatchGame)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputRulesetManiaDll);@(_OsuWasmRulesetManiaPatchFiles);$(OsuWasmPatcherDll);$(OsuWasmCoreDll);$(OsuWasmRealmDll)"
+          Outputs="$(OsuWasmPatchedRulesetManiaDll)">
+    <Error Condition="!Exists('$(OsuWasmInputRulesetManiaDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputRulesetManiaDll)'. Build external/osu/osu.Game.Rulesets.Mania/osu.Game.Rulesets.Mania.csproj first." />
+    <Error Condition="!Exists('$(OsuWasmCoreDll)')"
+           Text="Missing core assembly '$(OsuWasmCoreDll)'." />
+    <Error Condition="!Exists('$(OsuWasmRealmDll)')"
+           Text="Missing realm assembly '$(OsuWasmRealmDll)'." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] IL-patching osu.Game.Rulesets.Mania.dll -&gt; $(OsuWasmPatchedRulesetManiaDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --input &quot;$(OsuWasmInputRulesetManiaDll)&quot; --output &quot;$(OsuWasmPatchedRulesetManiaDll)&quot; --shims &quot;$(OsuWasmCoreDll)&quot; --rules &quot;$(OsuWasmRulesetManiaPatchRules)&quot; --search-dir &quot;$(OsuWasmRulesetManiaDepsSearchDir)&quot; --report-json &quot;$(OsuWasmRulesetManiaPatchReportJson)&quot; --verify-replacement &quot;$(OsuWasmRealmDll)&quot;$(_OsuWasmCommonPatchArgs)"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="TrimOsuGameResources"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="BuildOsuWasmPatcher"
+          Condition="'$(OsuWasmPatchGame)' == 'true' And '$(OsuWasmTrimGameResources)' == 'true' And '$(OsuWasmSkipAutoPatch)' != 'true'"
+          Inputs="$(OsuWasmInputGameResourcesDll);$(OsuWasmPatcherDll)"
+          Outputs="$(OsuWasmPatchedGameResourcesDll)">
+    <Error Condition="!Exists('$(OsuWasmInputGameResourcesDll)')"
+           Text="Missing untouched input assembly '$(OsuWasmInputGameResourcesDll)'." />
+    <Message Importance="high" Text="[OsuWasm.MSBuild] Trimming osu.Game.Resources.dll -&gt; $(OsuWasmPatchedGameResourcesDll)" />
+    <Exec Command="dotnet &quot;$(OsuWasmPatcherDll)&quot; --trim-resources --input &quot;$(OsuWasmInputGameResourcesDll)&quot; --output &quot;$(OsuWasmPatchedGameResourcesDll)&quot; --search-dir &quot;$(OsuWasmGameDepsSearchDir)&quot;"
+          StandardOutputImportance="high" />
+  </Target>
+</Project>

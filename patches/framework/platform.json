@@ -1,0 +1,29 @@
+{
+  "module": "platform",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "runtimeinfo-is-android",
+      "enabled": true,
+      "callerTypePrefix": "osu.Framework.RuntimeInfo",
+      "targetType": "System.OperatingSystem",
+      "targetMethod": "IsAndroid",
+      "targetParameters": [],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "IsAndroidOrBrowser"
+    },
+    {
+      "id": "unix-native-sleep-available",
+      "enabled": true,
+      "targetType": "osu.Framework.Platform.Linux.Native.UnixNativeSleep",
+      "targetMethod": "get_Available",
+      "targetParameters": [],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "IsUnixSleepAvailable"
+    }
+  ]
+}

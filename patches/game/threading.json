@@ -1,0 +1,71 @@
+{
+  "module": "threading",
+  "enabled": true,
+  "rules": [
+    {
+      "id": "game-thread-start-safe",
+      "enabled": true,
+      "targetType": "System.Threading.Thread",
+      "targetMethod": "Start",
+      "targetParameters": [],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "StartThreadSafe"
+    },
+    {
+      "id": "game-thread-sleep-ms-safe",
+      "enabled": true,
+      "targetType": "System.Threading.Thread",
+      "targetMethod": "Sleep",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": false,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "SleepSafe"
+    },
+    {
+      "id": "game-detached-store-wait-safe",
+      "enabled": true,
+      "targetType": "System.Threading.ManualResetEventSlim",
+      "targetMethod": "Wait",
+      "targetParameters": [
+        "System.Threading.CancellationToken"
+      ],
+      "targetReturnType": "System.Void",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "WaitEventSafe"
+    },
+    {
+      "id": "game-detached-store-startnew-inline",
+      "enabled": true,
+      "callerTypePrefix": "osu.Game.Database.RealmDetachedBeatmapStore",
+      "targetType": "System.Threading.Tasks.TaskFactory",
+      "targetMethod": "StartNew",
+      "targetParameters": [
+        "System.Action",
+        "System.Threading.Tasks.TaskCreationOptions"
+      ],
+      "targetReturnType": "System.Threading.Tasks.Task",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "StartNewInlineOnBrowser"
+    },
+    {
+      "id": "game-migrate-wait-timeout-safe",
+      "enabled": true,
+      "targetType": "System.Threading.ManualResetEventSlim",
+      "targetMethod": "Wait",
+      "targetParameters": [
+        "System.Int32"
+      ],
+      "targetReturnType": "System.Boolean",
+      "isInstanceMethod": true,
+      "replacementType": "OsuWasm.Core.PlatformShims",
+      "replacementMethod": "WaitEventTimeoutSafe"
+    }
+  ]
+}
