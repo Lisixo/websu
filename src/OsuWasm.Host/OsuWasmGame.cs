@@ -1,18 +1,13 @@
 using osu.Framework.Allocation;
 using osu.Framework.Configuration;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
 using osu.Framework.Localisation;
-using osu.Framework.Testing;
 using osu.Game;
 using osu.Game.Online;
-using osu.Game.Overlays.Toolbar;
 using osu.Game.Rulesets;
 using osu.Game.Screens;
 using osu.Game.Skinning;
 using OsuWasm.Core.Config;
 using OsuWasm.Core.Platform;
-using OsuWasm.Core.Screens;
 
 namespace OsuWasm.Host;
 
@@ -60,14 +55,6 @@ public partial class OsuWasmGame : OsuGame
             Dependencies.Get<FrameworkConfigManager>(),
             Scheduler);
 
-        if (Toolbar != null)
-        {
-            if (Toolbar.IsLoaded)
-                attachFullscreenButton(Toolbar);
-            else
-                Toolbar.OnLoadComplete += attachFullscreenButton;
-        }
-
         var rulesets = Dependencies.Get<IRulesetStore>();
         var skins = Dependencies.Get<SkinManager>();
         string rulesetNames = string.Join(", ", rulesets.AvailableRulesets.Select(r => r.ShortName));
@@ -82,18 +69,6 @@ public partial class OsuWasmGame : OsuGame
             NetworkConfig.Instance.ApplyToEndpoints(endpoints);
     }
 #endif
-
-    private static void attachFullscreenButton(Drawable toolbar)
-    {
-        var newsButton = toolbar.ChildrenOfType<ToolbarNewsButton>().FirstOrDefault();
-        if (newsButton?.Parent is not FillFlowContainer rightFlow)
-            return;
-
-        if (rightFlow.Children.OfType<ToolbarFullscreenButton>().Any())
-            return;
-
-        rightFlow.Insert(-1, new ToolbarFullscreenButton());
-    }
 
     protected override void ScreenChanged(IOsuScreen? current, IOsuScreen? newScreen)
     {
